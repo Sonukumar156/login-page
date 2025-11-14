@@ -27,10 +27,11 @@ function Login() {
       const data = await authServices.login(email, password);
 
       authUtils.setUser({
-        method: "api",
-        token: data.token,
-        user: data.user,
-      });
+  method: "api",
+  token: data.data?.token || data.token,
+  user: data.data?.user || data.user,
+});
+
 
       navigate("/welcome");
     } catch (err) {

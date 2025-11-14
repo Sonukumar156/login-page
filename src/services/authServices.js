@@ -16,8 +16,11 @@ export const authServices = {
         },
       });
 
+      console.log("LOGIN API RESPONSE ===>", response.data);
       return response.data;
+
     } catch (error) {
+      console.error("LOGIN ERROR:", error.response?.data || error);
       throw error;
     }
   },
@@ -29,7 +32,9 @@ export const authServices = {
       });
 
       return response.data;
+
     } catch (error) {
+      console.error("GOOGLE LOGIN ERROR:", error);
       throw error;
     }
   },
@@ -41,7 +46,9 @@ export const authServices = {
       });
 
       return response.data;
+
     } catch (error) {
+      console.error("MICROSOFT LOGIN ERROR:", error);
       throw error;
     }
   },
